@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" fill="none">
+  <!-- Perforated postage stamp silhouette -->
+  <rect x="4" y="4" width="88" height="104" rx="6" fill="#FFFBFD" stroke="#25162C" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect x="12" y="12" width="72" height="88" rx="3" fill="#FFE6F0" stroke="#25162C" stroke-width="2"/>
+  <!-- Rose-red pen illustration -->
+  <g transform="rotate(-32 48 52)">
+    <rect x="42" y="22" width="12" height="48" rx="2" fill="#E83E7C" stroke="#25162C" stroke-width="2"/>
+    <polygon points="42,70 54,70 48,84" fill="#FFB3C6" stroke="#25162C" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="46,79 50,79 48,84" fill="#25162C"/>
+    <rect x="42" y="28" width="12" height="6" fill="#FFD6E4" stroke="#25162C" stroke-width="1.5"/>
+  </g>
+  <text x="48" y="92" text-anchor="middle" fill="#25162C" font-family="Arial, sans-serif" font-weight="800" font-size="9" letter-spacing="1">BÚT ĐỎ VIP</text>
+</svg>

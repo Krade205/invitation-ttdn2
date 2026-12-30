@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Link Thư Mời Riêng — Invitation TTDN2</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .builder-page {
+      position: relative;
+      z-index: 2;
+      padding: 36px 0 64px;
+    }
+
+    .builder-card {
+      background: var(--bg-card);
+      border: var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-lg), var(--shadow-soft);
+    }
+
+    .builder-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px dashed rgba(37, 22, 44, 0.16);
+    }
+
+    .builder-head h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .builder-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+
+    .base-url-box {
+      background: var(--bg-paper);
+      border: 1.5px solid rgba(37, 22, 44, 0.2);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .base-url-hint {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .guest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guest-row {
+      background: var(--bg-paper);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guest-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1.5px solid var(--red);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-remove:hover {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .link-output-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-preview {
+      flex: 1 1 260px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px dashed rgba(37, 22, 44, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      word-break: break-all;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    .link-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .builder-footer-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tip-box {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--red);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .tip-box strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 560px) {
+      .builder-card {
+        padding: 24px 18px;
+      }
+
+      .link-actions {
+        width: 100%;
+      }
+
+      .link-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--bottom" aria-hidden="true"></div>
+
+  <main class="builder-page">
+    <div class="container">
+      <div class="builder-card">
+        <div class="builder-head">
+          <div>
+            <span class="section-kicker">CÔNG CỤ GỬI THƯ MỜI • TTDN2</span>
+            <h1>Tạo link thư mời riêng theo tên</h1>
+            <p>
+              Nhập tên từng khách mời bên dưới. Khi người đó mở link riêng của họ, tên sẽ tự động hiện lên <strong>phong bì</strong>, mục <strong>Đối tượng được mời</strong>, <strong>Lời nhắn</strong> và <strong>Xác nhận tham dự</strong>.
+            </p>
+          </div>
+          <a href="index.html" class="btn-ghost-sm">← Quay lại thư mời</a>
+        </div>
+
+        <div class="base-url-box">
+          <label for="baseUrlInput" class="rsvp-label">
+            Đường dẫn gốc của website thư mời
+          </label>
+          <input
+            id="baseUrlInput"
+            type="text"
+            class="rsvp-input"
+            placeholder="VD: https://ten-trang-cua-ban.netlify.app/"
+          />
+          <p class="base-url-hint" id="baseUrlHint">
+            Tự động nhận diện từ địa chỉ hiện tại. Khi đưa website lên mạng (GitHub Pages / Netlify / Vercel), bạn dán link web thật vào đây rồi copy gửi cho từng người.
+          </p>
+        </div>
+
+        <div id="guestList" class="guest-list"></div>
+
+        <div class="builder-footer-actions">
+          <button id="addGuestBtn" type="button" class="btn btn-secondary btn-sm">
+            ＋ Thêm khách mời
+          </button>
+        </div>
+
+        <div class="tip-box">
+          <strong>💡 Mẹo gửi cho người khác mở trên điện thoại / máy tính của họ:</strong>
+          Link dạng <code>file:///D:/...</code> hoặc <code>127.0.0.1</code> chỉ mở được trên máy của bạn. Để 2 khách mời mở được từ Zalo/Messenger/Email, bạn chỉ cần kéo thả thư mục <code>Invitation</code> lên <strong>Netlify Drop (app.netlify.com/drop)</strong> hoặc <strong>GitHub Pages</strong> (miễn phí, mất chưa tới 1 phút), sau đó dán đường dẫn web vừa tạo vào ô phía trên và bấm <strong>Copy link</strong> gửi riêng từng người!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const baseUrlInput = document.getElementById('baseUrlInput');
+      const guestList = document.getElementById('guestList');
+      const addGuestBtn = document.getElementById('addGuestBtn');
+
+      // Tự nhận diện đường dẫn gốc (gọn đẹp trên Vercel/Netlify/GitHub Pages, giữ index.html khi mở file://)
+      function detectDefaultBaseUrl() {
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            return new URL('./', window.location.href).href;
+          }
+          return new URL('index.html', window.location.href).href;
+        } catch (_) {
+          return 'index.html';
+        }
+      }
+
+      baseUrlInput.value = detectDefaultBaseUrl();
+
+      function buildGuestUrl(guestName) {
+        const cleanBase = (baseUrlInput.value || '').trim() || 'index.html';
+        const cleanName = (guestName || '').trim();
+        if (!cleanName) return '';
+
+        const separator = cleanBase.indexOf('?') === -1 ? '?' : '&';
+        return cleanBase + separator + 'guest=' + encodeURIComponent(cleanName);
+      }
+
+      let guestCount = 0;
+
+      function createGuestRow(placeholderText, canRemove) {
+        guestCount += 1;
+        const index = guestCount;
+
+        const row = document.createElement('div');
+        row.className = 'guest-row';
+        row.innerHTML =
+          '<div class="guest-row-top">' +
+            '<span class="guest-badge">KHÁCH MỜI #' + index + '</span>' +
+            (canRemove
+              ? '<button type="button" class="btn-remove" aria-label="Xóa dòng này">✕ Xóa</button>'
+              : '') +
+          '</div>' +
+          '<div>' +
+            '<input type="text" class="rsvp-input guest-name-field" placeholder="' + placeholderText + '" maxlength="80" />' +
+          '</div>' +
+          '<div class="link-output-wrap">' +
+            '<div class="link-preview">Nhập tên khách mời ở trên để tạo link...</div>' +
+            '<div class="link-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm copy-link-btn" disabled>📋 Copy link</button>' +
+              '<a href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm preview-link-btn" aria-disabled="true" style="pointer-events:none;opacity:0.55;">👁️ Xem thử</a>' +
+            '</div>' +
+          '</div>';
+
+        const nameInput = row.querySelector('.guest-name-field');
+        const linkPreview = row.querySelector('.link-preview');
+        const copyBtn = row.querySelector('.copy-link-btn');
+        const previewLink = row.querySelector('.preview-link-btn');
+        const removeBtn = row.querySelector('.btn-remove');
+
+        function refreshRow() {
+          const url = buildGuestUrl(nameInput.value);
+          if (!url) {
+            linkPreview.textContent = 'Nhập tên khách mời ở trên để tạo link...';
+            copyBtn.disabled = true;
+            previewLink.href = '#';
+            previewLink.style.pointerEvents = 'none';
+            previewLink.style.opacity = '0.55';
+            previewLink.setAttribute('aria-disabled', 'true');
+            return;
+          }
+
+          linkPreview.textContent = url;
+          copyBtn.disabled = false;
+          previewLink.href = url;
+          previewLink.style.pointerEvents = 'auto';
+          previewLink.style.opacity = '1';
+          previewLink.setAttribute('aria-disabled', 'false');
+        }
+
+        nameInput.addEventListener('input', refreshRow);
+        row._refreshRow = refreshRow;
+
+        copyBtn.addEventListener('click', function () {
+          const url = buildGuestUrl(nameInput.value);
+          if (!url) return;
+
+          function showCopied() {
+            const oldText = copyBtn.textContent;
+            copyBtn.textContent = '✓ Đã sao chép!';
+            setTimeout(function () {
+              copyBtn.textContent = oldText;
+            }, 1600);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(showCopied).catch(function () {
+              fallbackCopy(url, showCopied);
+            });
+          } else {
+            fallbackCopy(url, showCopied);
+          }
+        });
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            row.remove();
+          });
+        }
+
+        guestList.appendChild(row);
+      }
+
+      function fallbackCopy(text, onDone) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(temp);
+        onDone();
+      }
+
+      baseUrlInput.addEventListener('input', function () {
+        Array.from(guestList.children).forEach(function (row) {
+          if (typeof row._refreshRow === 'function') {
+            row._refreshRow();
+          }
+        });
+      });
+
+      addGuestBtn.addEventListener('click', function () {
+        createGuestRow('VD: Thầy/Cô hoặc Anh/Chị ...', true);
+      });
+
+      // Tạo sẵn 2 ô cho 2 khách mời
+      createGuestRow('VD: Thầy Nguyễn Văn A (Khách mời 1)', false);
+      createGuestRow('VD: Cô Trần Thị B (Khách mời 2)', false);
+    })();
+  </script>
+</body>
+</html>

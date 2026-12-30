@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7AA8"/>
+      <stop offset="55%" stop-color="#E83E7C"/>
+      <stop offset="100%" stop-color="#9E194B"/>
+    </radialGradient>
+  </defs>
+  <!-- Organic wax seal outer edge -->
+  <path d="M60 6C69 6 75 11 83 13C91 15 99 16 104 23C109 30 108 39 111 47C114 55 116 63 112 71C108 79 106 87 100 94C94 101 86 103 78 107C70 111 62 115 53 112C44 109 36 108 28 102C20 96 17 88 12 80C7 72 5 64 8 55C11 46 11 37 16 29C21 21 29 17 37 13C45 9 51 6 60 6Z" fill="url(#waxGrad)"/>
+  <circle cx="60" cy="60" r="41" stroke="#FFC2D4" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="60" cy="60" r="35" fill="#C92662" stroke="#8C1440" stroke-width="2"/>
+  <!-- Star & Text -->
+  <path d="M60 33L62.6 38.4L68.5 39.2L64.2 43.4L65.2 49.3L60 46.5L54.8 49.3L55.8 43.4L51.5 39.2L57.4 38.4L60 33Z" fill="#FFE5EC"/>
+  <text x="60" y="67" text-anchor="middle" fill="#FFF7FA" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">TTDN2</text>
+  <text x="60" y="81" text-anchor="middle" fill="#FFD6E4" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="2">VIP PASS</text>
+</svg>

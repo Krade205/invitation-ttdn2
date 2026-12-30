@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Mời Tham Dự — Buổi Họp Chấm Báo Cáo Thực Tế Doanh Nghiệp (TTDN2)</title>
+  <meta
+    name="description"
+    content="Thư mời điện tử tham dự Buổi họp chấm Báo cáo thực tế doanh nghiệp dành cho Thực tập sinh (TTDN2)."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Google Fonts (hỗ trợ đầy đủ tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="state-sealed">
+  <!-- Canvas hiệu ứng pháo giấy khi mở thư & xác nhận tham dự -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nền họa tiết tinh tế -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--bottom" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       PHẦN A: MÀN HÌNH MỞ ĐẦU (PHONG BÌ TƯƠNG TÁC)
+       ========================================================= -->
+  <section id="openingScreen" class="opening-screen" aria-label="Màn hình mở thư mời">
+    <div class="opening-inner">
+      <div class="classification-pill">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span>HỒ SƠ ĐẶC BIỆT • TTDN2 • CHẾ ĐỘ VIP</span>
+      </div>
+
+      <h1 class="opening-title">THƯ MỜI THAM DỰ</h1>
+      <p class="opening-teaser">
+        Một nhiệm vụ cực kỳ quan trọng đang chờ Quý zị khai mở — nơi số phận của những trang báo cáo thực tập sắp được định đoạt!
+      </p>
+
+      <!-- Phong bì 3D tương tác -->
+      <div
+        id="envelopeStage"
+        class="envelope-stage"
+        role="button"
+        tabindex="0"
+        aria-label="Nhấn để mở phong bì thư mời"
+      >
+        <div id="envelope" class="envelope">
+          <!-- Mặt sau phong bì -->
+          <div class="envelope-back"></div>
+
+          <!-- Tấm thiệp VIP ló nhẹ bên trong -->
+          <div class="envelope-letter-preview" aria-hidden="true">
+            <div class="preview-header">
+              <span class="preview-badge">VIP MISSION PASS</span>
+              <span class="preview-code">#TTDN2</span>
+            </div>
+            <p class="preview-heading">BUỔI HỌP CHẤM BÁO CÁO</p>
+            <p class="preview-sub">Thực Tế Doanh Nghiệp • TTS</p>
+            <div class="preview-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Nếp gấp trái, phải, đáy -->
+          <div class="envelope-pocket">
+            <div class="pocket-meta">
+              <span class="pocket-to-label">KÍNH GỬI:</span>
+              <span class="pocket-to-value" data-guest-slot>Quý Ban Giám Khảo &amp; Khách Mời</span>
+            </div>
+            <img
+              src="assets/images/postage-stamp.svg"
+              alt=""
+              class="envelope-postage"
+              aria-hidden="true"
+            />
+          </div>
+
+          <!-- Nắp phong bì (lật mở 3D) -->
+          <div class="envelope-flap"></div>
+
+          <!-- Dấu sáp niêm phong -->
+          <div class="wax-seal-wrap" aria-hidden="true">
+            <img
+              src="assets/images/wax-seal.svg"
+              alt="Dấu sáp niêm phong TTDN2"
+              class="wax-seal-img"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Nút CTA mở thư -->
+      <div class="opening-actions">
+        <button id="openEnvelopeBtn" class="btn btn-primary btn-open" type="button">
+          <span class="btn-icon" aria-hidden="true">✉️</span>
+          <span>MỞ THƯ MỜI</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="opening-hint">Nhấn vào phong bì hoặc nút phía trên để bóc tem niêm phong</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NỘI DUNG CHÍNH CỦA THƯ MỜI (HIỆN SAU KHI MỞ PHONG BÌ)
+       ========================================================= -->
+  <main id="invitationContent" class="invitation-content" aria-hidden="true">
+    <!-- Thanh điều hướng nhỏ trên cùng -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="brand-chip">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>INVITATION • TTDN2</span>
+        </div>
+        <div class="top-bar-actions">
+          <a href="#rsvpSection" class="top-link">Xác nhận tham dự ↓</a>
+          <button id="replayEnvelopeBtn" class="btn-ghost-sm" type="button" title="Xem lại hiệu ứng mở phong bì">
+            <span>✉️</span>
+            <span>Đóng phong bì</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         PHẦN B: NỘI DUNG THƯ MỜI
+         ========================================================= -->
+    <section class="hero-section">
+      <div class="container">
+        <article class="vip-pass-card reveal-item">
+          <!-- Dải trang trí trên đầu vé VIP -->
+          <div class="pass-ribbon">
+            <span class="pass-tag">🎟️ THẺ MỜI DANH DỰ • PRIORITY ACCESS</span>
+            <span class="pass-serial">NO. TTDN2-VIP-001</span>
+          </div>
+
+          <div class="pass-body">
+            <!-- Câu mở đầu hài hước -->
+            <div class="humor-opener">
+              <span class="strike-text">TRÂN TRỌNG TRIỆU TẬP...</span>
+              <span class="opener-real">À NHẦM, TRÂN TRỌNG KÍNH MỜI!</span>
+            </div>
+
+            <!-- Tên sự kiện nổi bật -->
+            <h2 class="event-title">
+              BUỔI HỌP CHẤM BÁO CÁO<br />
+              <span class="event-title-accent">THỰC TẾ DOANH NGHIỆP</span>
+            </h2>
+
+            <p class="event-subtitle">
+              Dành cho Thực tập sinh (TTS) — Kỳ Thực Tế Doanh Nghiệp 2
+            </p>
+
+            <!-- Câu trích dẫn dí dỏm -->
+            <blockquote class="hero-quote">
+              “Sự hiện diện của Quý zị sẽ quyết định số phận của những trang báo cáo.”
+            </blockquote>
+
+            <!-- Đường đục lỗ kiểu vé sự kiện -->
+            <div class="ticket-divider" aria-hidden="true">
+              <span class="notch notch-left"></span>
+              <span class="dashed-line"></span>
+              <span class="notch notch-right"></span>
+            </div>
+
+            <!-- =====================================================
+                 THÔNG TIN CHI TIẾT SỰ KIỆN
+                 [HƯỚNG DẪN CHỈNH SỬA]: Thay thế các nội dung trong dấu [...]
+                 bằng thông tin thực tế của buổi họp trước khi gửi.
+                 ===================================================== -->
+            <div class="details-grid">
+              <!-- Đối tượng được mời -->
+              <div class="detail-card detail-card--highlight">
+                <div class="detail-icon" aria-hidden="true">🎖️</div>
+                <div class="detail-text">
+                  <span class="detail-label">Đối tượng được mời</span>
+                  <p class="detail-value" data-guest-slot>
+                    [Quý Giảng viên / Người chấm báo cáo / Khách mời danh dự]
+                  </p>
+                </div>
+              </div>
+
+              <!-- Thời gian -->
+              <div class="detail-card">
+                <div class="detail-icon" aria-hidden="true">🗓️</div>
+                <div class="detail-text">
+                  <span class="detail-label">Thời gian</span>
+                  <p class="detail-value">
+                    Thứ Tư, Ngày 06/01/2027<br />
+                    <span class="detail-sub">Nào xong thì về</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Địa điểm -->
+              <div class="detail-card">
+                <div class="detail-icon" aria-hidden="true">📍</div>
+                <div class="detail-text">
+                  <span class="detail-label">Địa điểm</span>
+                  <p class="detail-value">Phòng AI</p>
+                </div>
+              </div>
+
+              <!-- Thành phần tham dự (Placeholder) -->
+              <div class="detail-card">
+                <div class="detail-icon" aria-hidden="true">👥</div>
+                <div class="detail-text">
+                  <span class="detail-label">Thành phần tham dự</span>
+                  <p class="detail-value">
+                    [Hội đồng chấm báo cáo, Giảng viên hướng dẫn, Khách mời &amp; Thực tập sinh]
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chân thẻ VIP -->
+          <div class="pass-footer">
+            <div class="pass-checklist">
+              <span>🖊️ Bút đỏ sẵn sàng</span>
+              <span>🧠 Câu hỏi hóc búa</span>
+            </div>
+            <div class="pass-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KHU VỰC ĐIỂM NHẤN HÀI HƯỚC (MISSION BRIEFING) -->
+    <section class="highlights-section">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <span class="section-kicker">MISSION BRIEFING</span>
+          <h3 class="section-title">Tại sao buổi họp này “không thể vắng mặt”?</h3>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="fun-card reveal-item">
+            <div class="fun-card-badge">01 • KIỂM CHỨNG</div>
+            <div class="fun-card-emoji" aria-hidden="true">🔍</div>
+            <h4>Khám phá hậu trường thực tập</h4>
+            <p>
+              “Nơi những kiến thức thực tế được kiểm chứng và những câu hỏi hóc búa được khai phá.”
+            </p>
+          </article>
+
+          <article class="fun-card fun-card--accent reveal-item">
+            <div class="fun-card-badge">02 • HÀNH TRANG</div>
+            <div class="fun-card-emoji" aria-hidden="true">🖊️</div>
+            <h4>Combo chuẩn chỉnh cho Hội đồng</h4>
+            <p>
+              “Hãy chuẩn bị tinh thần, bút đỏ và một trái tim công tâm!” (Còn slide đẹp và tinh thần thép cứ để Thực tập sinh lo).
+            </p>
+          </article>
+
+          <article class="fun-card reveal-item">
+            <div class="fun-card-badge">03 • ĐẶC QUYỀN</div>
+            <div class="fun-card-emoji" aria-hidden="true">⚖️</div>
+            <h4>Quyền năng tối thượng</h4>
+            <p>
+              Quý zị toàn quyền gật gù tâm đắc, đặt câu hỏi “xoắn não” và trao những nhận xét vàng giúp TTS nâng cấp bản thân.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC NỘI DUNG CHƯƠNG TRÌNH -->
+    <section class="agenda-section">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <span class="section-kicker">CHƯƠNG TRÌNH DỰ KIẾN</span>
+          <h3 class="section-title">Kịch bản “lên sóng” của buổi chấm báo cáo</h3>
+          <p class="section-desc">
+            Gọn gàng, thực chất, đủ nghiêm túc về chuyên môn nhưng không thiếu những khoảnh khắc thú vị.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal-item">
+            <div class="timeline-marker" aria-hidden="true">01</div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-tag">Trình bày báo cáo</span>
+                <span class="timeline-emoji" aria-hidden="true">🎤</span>
+              </div>
+              <h4>Trình bày Báo cáo Thực tế Doanh nghiệp</h4>
+              <p>
+                Thực tập sinh báo cáo quá trình thực tập, những công việc đã triển khai, bài học thực chiến và sản phẩm/kết quả đạt được tại doanh nghiệp.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <div class="timeline-marker timeline-marker--red" aria-hidden="true">02</div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-tag timeline-tag--red">Nhận xét &amp; Hỏi đáp</span>
+                <span class="timeline-emoji" aria-hidden="true">💬</span>
+              </div>
+              <h4>Nhận xét &amp; Đặt câu hỏi phản biện</h4>
+              <p>
+                Sân khấu của Hội đồng! Quý zị đóng góp ý kiến chuyên môn, chỉ ra điểm cần hoàn thiện và “tung chiêu” bằng những câu hỏi kiểm chứng độ hiểu bài.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal-item">
+            <div class="timeline-marker timeline-marker--teal" aria-hidden="true">03</div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-tag timeline-tag--teal">Đánh giá &amp; Tổng kết</span>
+                <span class="timeline-emoji" aria-hidden="true">🏆</span>
+              </div>
+              <h4>Đánh giá kết quả thực tập &amp; Ghi nhận</h4>
+              <p>
+                Tổng hợp đánh giá công tâm cho kỳ thực tập, chia sẻ định hướng phát triển tiếp theo và chụp ảnh lưu niệm khép lại hành trình TTDN2.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHẦN C: LỜI NHẮN TỪ BAN TỔ CHỨC & THỰC TẬP SINH
+         ========================================================= -->
+    <section class="message-section">
+      <div class="container">
+        <article class="letter-note reveal-item">
+          <div class="letter-tape" aria-hidden="true"></div>
+          <div class="letter-note-header">
+            <span class="section-kicker">LỜI NHẮN NHỦ CHÂN THÀNH</span>
+            <h3>Đôi dòng gửi tới Quý Ban Giám Khảo &amp; Khách Mời</h3>
+          </div>
+
+          <div class="letter-note-body">
+            <p data-guest-greeting>
+              Kính gửi Quý Giảng viên, Quý Anh/Chị chấm báo cáo và các Khách mời thân mến,
+            </p>
+            <p>
+              Sau một hành trình lăn xả tại doanh nghiệp với đủ cung bậc cảm xúc — từ bỡ ngỡ ngày đầu, những lần “chạy deadline quên lối về” cho đến lúc hoàn thiện từng trang báo cáo cuối cùng — các Thực tập sinh đã sẵn sàng bước lên “sàn đấu” để báo cáo thành quả của mình.
+            </p>
+            <p>
+              Đùa vui một chút về “giấy triệu tập” và “bút đỏ”, nhưng trên hết, chúng em vô cùng trân trọng thời gian, sự đồng hành và những góp ý sắc sảo của Quý zị. Mỗi lời nhận xét, mỗi câu hỏi đặt ra không chỉ giúp đánh giá đúng năng lực mà còn là hành trang quý giá để chúng em vững vàng hơn trên con đường nghề nghiệp sắp tới.
+            </p>
+            <p class="letter-closing-highlight">
+              Rất mong được đón tiếp Quý zị đến tham dự, chứng kiến và tiếp thêm năng lượng cho buổi họp chấm báo cáo trở nên thật trọn vẹn và đáng nhớ!
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHẦN D: XÁC NHẬN THAM DỰ (RSVP TƯƠNG TÁC)
+         ========================================================= -->
+    <section id="rsvpSection" class="rsvp-section">
+      <div class="container">
+        <div class="rsvp-card reveal-item">
+          <div class="rsvp-head">
+            <span class="section-kicker">XÁC NHẬN THAM DỰ</span>
+            <h3>Quý zị đã sẵn sàng nhận nhiệm vụ chưa?</h3>
+            <p>
+              Nhấn xác nhận để Ban Tổ Chức chuẩn bị chỗ ngồi đẹp nhất, nước uống đầy đủ và tinh thần đón tiếp chu đáo nhất!
+            </p>
+          </div>
+
+          <!-- Form tùy chọn nhẹ nhàng (không bắt buộc điền mới xác nhận được) -->
+          <div id="rsvpFormArea" class="rsvp-form-area">
+            <div class="rsvp-input-group">
+              <label for="guestNameInput" class="rsvp-label">
+                Quý danh của Quý zị <span class="label-optional">(không bắt buộc)</span>
+              </label>
+              <input
+                id="guestNameInput"
+                type="text"
+                class="rsvp-input"
+                placeholder="VD: Thầy/Cô ..., Anh/Chị ..."
+                maxlength="60"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="rsvp-gear-group">
+              <span class="rsvp-label">Chọn “trang bị” Quý zị mang theo (chọn cho vui):</span>
+              <div class="gear-chips" role="group" aria-label="Chọn trang bị mang theo">
+                <button type="button" class="gear-chip is-selected" aria-pressed="true" data-gear="🖊️ Đã lên nòng bút đỏ">
+                  🖊️ Đã lên nòng bút đỏ
+                </button>
+                <button type="button" class="gear-chip" aria-pressed="false" data-gear="❓ Kho câu hỏi hóc búa">
+                  ❓ Kho câu hỏi hóc búa
+                </button>
+                <button type="button" class="gear-chip" aria-pressed="false" data-gear="👏 Đội cổ vũ nhiệt tình">
+                  👏 Đội cổ vũ nhiệt tình
+                </button>
+              </div>
+            </div>
+
+            <div class="rsvp-actions">
+              <button id="confirmBtn" class="btn btn-confirm" type="button">
+                <span class="btn-icon" aria-hidden="true">🎉</span>
+                <span>XÁC NHẬN THAM DỰ</span>
+              </button>
+              <button id="declineBtn" class="btn btn-secondary" type="button">
+                <span>🗓️ Bận đột xuất, hẹn dịp sau</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Khu vực hiển thị thông báo cảm ơn sau khi xác nhận -->
+          <div id="rsvpResult" class="rsvp-result" hidden aria-live="polite">
+            <div class="result-stamp-wrap" aria-hidden="true">
+              <img src="assets/images/vip-stamp.svg" alt="" class="result-stamp-img" />
+            </div>
+
+            <div class="result-badge" id="resultBadge">✓ XÁC NHẬN THÀNH CÔNG</div>
+            <h4 class="result-title" id="resultTitle">Cảm ơn Quý zị đã nhận lời tham dự!</h4>
+            <p class="result-message" id="resultMessage">
+              Ban Tổ Chức đã ghi nhận sự hiện diện quý báu của Quý zị. Hẹn gặp Quý zị tại buổi họp chấm báo cáo TTDN2!
+            </p>
+
+            <div id="resultPassSummary" class="result-pass-summary">
+              <div class="summary-row">
+                <span class="summary-key">Khách mời VIP:</span>
+                <span class="summary-val" id="summaryGuest">Quý Đại Biểu Danh Dự</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Trang bị đã chọn:</span>
+                <span class="summary-val" id="summaryGear">🖊️ Đã lên nòng bút đỏ</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Mã vé xác nhận:</span>
+                <span class="summary-val summary-code" id="summaryCode">TTDN2-VIP-2026</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="celebrateAgainBtn" class="btn btn-primary btn-sm" type="button">
+                🎊 Bắn pháo giấy ăn mừng thêm phát nữa
+              </button>
+              <button id="resetRsvpBtn" class="btn btn-ghost" type="button">
+                Chỉnh sửa xác nhận
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">Invitation — TTDN2</p>
+        <p class="footer-note">
+          Được thiết kế với sự trân trọng, một chút hài hước và rất nhiều tâm huyết dành cho buổi họp chấm Báo cáo Thực tế Doanh nghiệp.
+        </p>
+        <p class="footer-tools" id="createLinkShortcut">
+          <a href="tao-link.html" class="footer-tool-link">🔗 Tạo link thư mời riêng theo tên khách mời</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
